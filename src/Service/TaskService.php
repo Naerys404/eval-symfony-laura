@@ -25,6 +25,7 @@ class TaskService
         }
 
         try{
+            $task->setStatus(false);
             $this->em->persist($task);
             $this->em->flush();
 
