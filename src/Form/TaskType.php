@@ -34,7 +34,7 @@ class TaskType extends AbstractType
                 'widget' => 'single_text',
                 'label'=>"Date d'expiration"
             ])
-            ->add('submit', SubmitType::class)
+            ->add('submit', SubmitType::class, [])
         ;
     }
 

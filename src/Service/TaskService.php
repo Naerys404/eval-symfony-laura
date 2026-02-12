@@ -14,7 +14,7 @@ class TaskService
         private EntityManagerInterface $em
         ){}
 
-    public function addTask(Task $task): array{
+    public function addTask(Task $task): mixed{
 
         if(!$task){
             throw new \Exception("La tâche n'existe pas.");

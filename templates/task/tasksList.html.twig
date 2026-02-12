@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{title}}
+{% endblock %}
+
+{% block body %}
+
+	<main>
+		<h1>Liste des tâches</h1>
+		{% for label, messages in app.flashes %}
+			{% for message in messages %}
+				<div class="alert alert-{{ label }}">
+					{{ message }}
+				</div>
+			{% endfor %}
+		{% endfor %}
+		{% if tasks %}
+			{% for task in tasks %}
+				<div>
+					<h3>{{task.title|capitalize}}</h3>
+					<p>{{task.content|capitalize}}</p>
+					<p>Créé le:
+						{{task.createdAt|date('d-m-Y H:i:s')}}</p>
+					<p>Expire le:
+						{{task.expiredAt|date('d-m-Y H:i:s')}}</p>
+				</div>
+				<br><br>
+			{% endfor %}
+		{% endif %}
+	</main>
+{% endblock %}

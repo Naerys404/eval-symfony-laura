@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{title}}
+{% endblock %}
+
+{% block body %}
+
+	<main>
+		<h1>Ajouter une tâche</h1>
+		{% for label, messages in app.flashes %}
+			{% for message in messages %}
+				<div class="alert alert-{{ label }}">
+					{{ message }}
+				</div>
+			{% endfor %}
+		{% endfor %}
+
+		{{ form_start(form) }}
+		<div class="errors">
+			{{ form_errors(form) }}
+		</div>
+
+		<div class="row">
+			<div class="col">
+				{{ form_widget(form.title) }}
+			</div>
+			<div class="col">
+				{{ form_widget(form.content) }}
+			</div>
+			<div class="col">
+				{{form_label(form.expiredAt)}}
+				{{ form_widget(form.createdAt) }}
+			</div>
+			<div class="col">
+				{{form_label(form.expiredAt)}}
+				{{ form_widget(form.expiredAt) }}
+			</div>
+			{{ form_row(form.submit, { 'label': 'Ajouter' }) }}
+
+		</div>
+		{{ form_end(form) }}
+	</main>
+{% endblock %}
